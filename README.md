@@ -1,27 +1,27 @@
-# MassaCorporea
+# Calculadora de IMC (frontend)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.2.3.
+Aplicación en Angular 13 para registrar personas y calcular su índice de masa corporal. La interfaz está en portugués. Usa la API [Backend-APIRest-IMC-Indicemassacorporea](https://github.com/enriquegonzalezdevgit/Backend-APIRest-IMC-Indicemassacorporea).
 
-## Development server
+## Funcionalidades
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+- Alta, edición, consulta y eliminación de personas
+- Cálculo del IMC con su clasificación
+- Interfaz adaptable con Angular Material
 
-## Code scaffolding
+## Puesta en marcha
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Requiere Node.js 14.15 o superior y la API en `http://localhost:8080`.
 
-## Build
+```bash
+npm install
+npm start
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Abre http://localhost:4200. La dirección de la API se cambia en `src/environments`.
 
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+| Comando | Descripción |
+|---|---|
+| `npm start` | Servidor de desarrollo |
+| `npm run build` | Compilación de producción en `dist/` |
+| `npm run serve:prod` | Sirve la compilación con Express |
+| `npm test` | Pruebas unitarias en Chrome sin ventana |

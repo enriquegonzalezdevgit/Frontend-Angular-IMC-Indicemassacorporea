@@ -1,5 +1,5 @@
 
-<h1>Novo Usuario: <small>{{persona.nombre}}</small> </h1>
+<h1>{{ persona.id ? 'Editar Pessoa' : 'Nova Pessoa' }}: <small>{{persona.nombre}}</small> </h1>
 
 <div fxLayout="row" fxLayoutGap="40px"  fxLayout.xs="column">
 
@@ -23,11 +23,10 @@
             </mat-form-field>
     
             <mat-form-field fxFlex="100">
-                <mat-label>Idae</mat-label>
+                <mat-label>Idade</mat-label>
                 <input matInput
                 type="number"
                 [(ngModel)]="persona.edad"
-                (keypress)="decimal($event)"
                 required>
             </mat-form-field>
         </div>
@@ -36,32 +35,31 @@
 
             <div fxLayout="row" fxLayoutGap="20px"  fxLayout.xs="column">
                 <mat-form-field fxFlex="100">
-                    <mat-label>Peso ( Ex:60 kg)</mat-label>
+                    <mat-label>Peso em kg (Ex: 60,5)</mat-label>
                     <input matInput
                     type="number"
                     [(ngModel)]="persona.peso"
-                    pattern="([0-9]+\.)?[0-9]+"
-                    (keypress)="decimal($event)"
+                    step="any"
                     required>
                 </mat-form-field>
         
                 <mat-form-field fxFlex="100">
-                    <mat-label>Altura (Ex:1,70)</mat-label>
+                    <mat-label>Altura em metros (Ex: 1,70)</mat-label>
                     <input matInput
                     type="number"
                     [(ngModel)]="persona.altura"
-                    pattern="([0-9]+\.)?[0-9]+"
-                    (keypress)="decimal($event)"
+                    step="any"
                     required>
                 </mat-form-field>
             </div>
 
             <br>
             
-            <button [disabled]="(persona.nombre != '' && persona.edad > 0 && persona.altura > 0  && persona.peso > 0) ? false : true" mat-raised-button color="warn" (click)="guardar()">
+            <button [disabled]="!valida" mat-raised-button color="warn" (click)="guardar()">
                 <mat-icon>save</mat-icon>
                 Salvar
             </button>
+            <p *ngIf="error" style="color: #f44336;">{{ error }}</p>
 
     </div>
 
@@ -74,6 +72,6 @@
 <div fxFlex="20"  fxLayoutAlign.xs="center" >
     <button mat-button color="warn" routerLink="/personal/listado">
         <mat-icon mat-list-icon>reply</mat-icon> 
-        Ir pra Lista
+        Ir para a Lista
     </button>
 </div>

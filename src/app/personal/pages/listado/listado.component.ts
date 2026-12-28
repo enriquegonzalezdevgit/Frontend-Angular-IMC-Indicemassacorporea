@@ -12,14 +12,16 @@ import { Router } from '@angular/router';
 export class ListadoComponent implements OnInit {
 
   personal: Persona[] = [];
+  error = '';
 
   constructor( private _personalService: PersonalService,
               private router: Router) { }
 
   ngOnInit(): void {
 
-    this._personalService.getPersonal().subscribe(personas =>  {
-      this.personal = personas.reverse();
+    this._personalService.getPersonal().subscribe({
+      next: personas => this.personal = personas.reverse(),
+      error: () => this.error = 'Não foi possível conectar com o servidor.'
     });
 
   }

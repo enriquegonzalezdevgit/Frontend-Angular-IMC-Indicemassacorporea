@@ -4,10 +4,6 @@ import { ErrorPageComponent } from './shared/error-page/error-page.component';
 
 const routes: Routes = [
   {
-    path: 'auth',
-    loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule)
-  },
-  {
     path: 'personal',
     loadChildren: () => import('./personal/personal.module').then(m=> m.PersonalModule)
   },
@@ -16,9 +12,13 @@ const routes: Routes = [
     component: ErrorPageComponent
   },
   {
+    path: '',
+    pathMatch: 'full',
+    redirectTo: 'personal/listado'
+  },
+  {
     path: '**',
-    //component: ErrorPageComponent
-    redirectTo: '/personal/listado'
+    redirectTo: '404'
   }
 ]
 

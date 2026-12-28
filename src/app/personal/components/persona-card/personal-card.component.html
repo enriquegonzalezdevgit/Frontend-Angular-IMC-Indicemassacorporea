@@ -9,13 +9,11 @@
 
     <mat-card-content>
         <h3><mat-icon mat-list-icon>golf_course</mat-icon><strong>Altura: </strong>
-            <span >{{persona.altura / 100}}</span>  
+            <span >{{ persona.altura / 100 | number: '1.2-2' }} m</span>  
         </h3>
         
         <mat-icon mat-list-icon>accessibility_new</mat-icon><strong>PESO: </strong> 
-         <span *ngIf="persona.peso < 100">{{persona.peso  | number: '2.1' }} Kg</span>
-         <span *ngIf="persona.peso > 100">{{persona.peso / 10 | number: '2.1' }} Kg</span>
-         <span *ngIf="persona.peso > 1000">{{persona.peso / 10 | number: '3.1' }} Kg</span>
+         <span>{{ persona.peso | number: '1.0-1' }} Kg</span>
     </mat-card-content>
 
     
@@ -24,12 +22,6 @@
         <button class="btn-bootstrap" style="width: 100%;" color="warn" [routerLink]="['/personal', persona.id]">
             <mat-icon>equalizer</mat-icon>
             <span class="text">Calcular IMC</span>
-        </button>
-
- 
-
-      <!-- <button mat-button color="info" [routerLink]="['/personal/editar', persona.id]">
-            Editar
-        </button>--> 
+        </button> 
     </mat-card-actions>
 </mat-card>
